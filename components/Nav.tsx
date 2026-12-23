@@ -54,10 +54,10 @@ export function Nav() {
             </span>
             <span className="block truncate font-sans text-xs text-stone sm:text-sm">
               {about.tagline}
-              <span className="mx-1.5 text-line" aria-hidden="true">
+              <span className="mx-1.5 hidden text-line sm:inline" aria-hidden="true">
                 |
               </span>
-              {about.timeline}
+              <span className="hidden sm:inline">{about.timeline}</span>
             </span>
           </span>
         </a>
