@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { about, site } from "@/lib/content";
 
 const links = [
@@ -20,6 +20,20 @@ export function Nav() {
   );
   const borderOpacity = useTransform(scrollY, [0, 80], [0, 1]);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuContentRef = useRef<HTMLDivElement>(null);
+
+  // Push the page content down by the menu's height while it's open, so the
+  // expanded mobile dropdown doesn't overlap/hide the hero below it.
+  useEffect(() => {
+    if (menuOpen && menuContentRef.current) {
+      document.body.style.paddingTop = `${menuContentRef.current.offsetHeight}px`;
+    } else {
+      document.body.style.paddingTop = "0px";
+    }
+    return () => {
+      document.body.style.paddingTop = "0px";
+    };
+  }, [menuOpen]);
 
   return (
     <motion.header
@@ -93,19 +107,21 @@ export function Nav() {
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden border-t border-line bg-paper sm:hidden"
           >
-            <ul className="flex flex-col px-6 py-2 font-sans text-sm text-ink">
-              {links.map((link) => (
-                <li key={link.href} className="border-b border-line last:border-b-0">
-                  <a
-                    href={link.href}
-                    onClick={() => setMenuOpen(false)}
-                    className="block py-3"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div ref={menuContentRef}>
+              <ul className="flex flex-col px-6 py-2 font-sans text-sm text-ink">
+                {links.map((link) => (
+                  <li key={link.href} className="border-b border-line last:border-b-0">
+                    <a
+                      href={link.href}
+                      onClick={() => setMenuOpen(false)}
+                      className="block py-3"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </motion.div>
         ) : null}
       </AnimatePresence>
