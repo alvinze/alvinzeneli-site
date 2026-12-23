@@ -48,11 +48,11 @@ export function Nav() {
               />
             </div>
           ) : null}
-          <span className="min-w-0 leading-tight">
+          <span className="min-w-0 flex-1 leading-tight">
             <span className="block whitespace-nowrap font-display text-lg tracking-tight text-ink sm:text-2xl">
               {site.name}
             </span>
-            <span className="hidden truncate font-sans text-sm text-stone md:block">
+            <span className="block truncate font-sans text-xs text-stone sm:text-sm">
               {about.tagline}
               <span className="mx-1.5 text-line" aria-hidden="true">
                 |
