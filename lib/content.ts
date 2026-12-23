@@ -29,9 +29,9 @@ export const about = {
     alt: "Portrait of Alvin Zeneli",
   },
   paragraphs: [
-    "I take messy revenue problems and build the structure that turns them into growth.",
-    "Currently, I lead revenue operations and sales strategy for the North America Enterprise team at Spotify. Before that, I spent time rebuilding the complete SMB infrastructure at xAI (formerly Twitter). Prior to that, I was at Business Insider, working across financial analysis, growth, and GTM strategy.",
-    "I'm drawn to the quiet mechanics behind a business that scales well: the systems, the analysis, and the strategy that no one sees but everyone depends on.",
+    "I specialise in building the commercial strategies, systems and operating models that help businesses grow and scale.",
+    "With over six years of experience across Spotify, xAI and Business Insider, my work spans sales strategy, revenue growth, commercial transformation and data-driven decision-making.",
+    "I'm naturally curious about how businesses operate, what drives their growth and where things can be done better. I enjoy solving complex problems and seeing the impact of that work.",
   ],
 };
 
