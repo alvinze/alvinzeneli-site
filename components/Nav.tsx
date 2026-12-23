@@ -59,6 +59,9 @@ export function Nav() {
               </span>
               <span className="hidden sm:inline">{about.timeline}</span>
             </span>
+            <span className="mt-0.5 block font-sans text-[11px] leading-snug text-stone/80 sm:hidden">
+              {about.timeline}
+            </span>
           </span>
         </a>
 
