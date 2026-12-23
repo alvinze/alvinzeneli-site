@@ -30,7 +30,7 @@ export function Hero() {
             style={{ y, opacity }}
             className="font-display text-[clamp(1.75rem,3.4vw,3.5rem)] font-light leading-[1.05] tracking-tightest text-ink"
           >
-            <span className="block overflow-hidden">
+            <span className="block overflow-hidden pb-2">
               <NameLine delay={0.05}>{about.kicker}</NameLine>
             </span>
           </motion.h1>
