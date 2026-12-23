@@ -40,19 +40,9 @@ Almost everything you'll want to change lives in **`lib/content.ts`**:
 
 - `site` — page title, meta description, canonical URL
 - `about` — the descriptor line and the intro paragraphs
-- `experience` — your current role plus a list of previous roles (title, company, dates). Each entry has a `description` field left empty for now — fill it in whenever you're ready and it'll appear automatically under that role.
+- `experience` — your current role plus a list of previous roles. Each entry has `period`, `company`, `title`, a short `team` line (shown under the "Company — Title" heading), and a `description` paragraph. Leave `team` or `description` as `""` to hide that line for a given role.
 - `skills` — the list of pills shown in Core Skills
 - `contact` — heading, subheading, LinkedIn URL, and your email
-
-### Replace the placeholder email
-
-`lib/content.ts` currently has:
-
-```ts
-email: "your.email@alvinzeneli.com",
-```
-
-Swap that for your real address before deploying — it's used for the "Email" link in Contact (as a `mailto:` link).
 
 ### Company logos
 
@@ -72,7 +62,7 @@ No other code changes needed — the grid layout and reveal animation are alread
 ## Design notes
 
 - **Type**: Fraunces (display serif, used for the name and headings) paired with Inter (body/UI).
-- **Palette**: warm off-white paper, near-black ink, a muted clay accent used sparingly (hover arrows), all defined in `tailwind.config.ts`.
+- **Palette**: clean white paper, near-black ink, neutral gray for secondary text — a minimal editorial black-and-white look, all defined in `tailwind.config.ts`.
 - **Motion**: word-by-word text reveals on scroll, a subtle parallax drift on the name, an underline-wipe on link hover, and a fixed nav that fades in a blurred background as you scroll. Everything respects `prefers-reduced-motion` (see `globals.css`).
 - **Navigation**: "About" and "Contact" are anchor links to sections on a single page — the whole site is intentionally one page for now.
 

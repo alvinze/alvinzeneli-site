@@ -37,6 +37,23 @@ export function Contact() {
             </span>
             <ContactLink href={`mailto:${contact.email}`}>Email</ContactLink>
           </div>
+
+          <div className="mt-3 flex flex-col gap-1 font-sans text-sm text-ink/70 sm:flex-row sm:items-center sm:gap-8">
+            <a
+              href={contact.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="underline decoration-line underline-offset-4 transition-colors duration-300 hover:text-ink"
+            >
+              {formatUrl(contact.linkedin)}
+            </a>
+            <a
+              href={`mailto:${contact.email}`}
+              className="underline decoration-line underline-offset-4 transition-colors duration-300 hover:text-ink"
+            >
+              {contact.email}
+            </a>
+          </div>
         </Reveal>
       </div>
 
@@ -48,6 +65,10 @@ export function Contact() {
       </Reveal>
     </section>
   );
+}
+
+function formatUrl(url: string) {
+  return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 }
 
 function ContactLink({
@@ -79,7 +100,7 @@ function ContactLink({
       </span>
       <motion.span
         aria-hidden="true"
-        className="inline-block text-clay"
+        className="inline-block text-ink"
         variants={{ hover: { x: 4, y: -4 } }}
         initial={{ x: 0, y: 0 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}

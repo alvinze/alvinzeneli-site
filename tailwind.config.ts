@@ -8,11 +8,10 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: "#f7f5f1",
-        ink: "#161513",
-        stone: "#8a867d",
-        line: "#dedad2",
-        clay: "#a8613f",
+        paper: "#ffffff",
+        ink: "#111111",
+        stone: "#6b6b6b",
+        line: "#e5e5e5",
       },
       fontFamily: {
         display: ["var(--font-display)"],

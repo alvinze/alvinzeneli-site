@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion, useScroll, useTransform, animate } from "framer-motion";
+import { useRef, type MouseEvent } from "react";
 import { TextReveal } from "./TextReveal";
 import { Reveal } from "./Reveal";
 import { about, site } from "@/lib/content";
@@ -22,32 +22,20 @@ export function Hero() {
     <section
       id="top"
       ref={ref}
-      className="relative flex min-h-[100svh] flex-col justify-center px-6 pt-32 pb-24 sm:px-10"
+      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden px-6 pt-[min(6rem,9vh)] pb-[min(2.5rem,4vh)] sm:px-10"
     >
       <div className="mx-auto grid w-full max-w-6xl gap-16 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12">
-        <div>
-          <Reveal>
-            <p
-              id="about"
-              className="scroll-mt-32 font-sans text-xs uppercase tracking-[0.2em] text-stone sm:text-sm"
-            >
-              {about.kicker}
-            </p>
-          </Reveal>
-
+        <div id="about" className="scroll-mt-32">
           <motion.h1
             style={{ y, opacity }}
-            className="mt-6 font-display text-[15vw] font-light leading-[0.92] tracking-tightest text-ink sm:text-[10vw] lg:text-[6.4vw]"
+            className="font-display text-[clamp(1.75rem,3.4vw,3.5rem)] font-light leading-[1.05] tracking-tightest text-ink"
           >
             <span className="block overflow-hidden">
-              <NameLine delay={0.05}>Alvin</NameLine>
-            </span>
-            <span className="block overflow-hidden">
-              <NameLine delay={0.16}>Zeneli</NameLine>
+              <NameLine delay={0.05}>{about.kicker}</NameLine>
             </span>
           </motion.h1>
 
-          <div className="mt-10 max-w-xl space-y-5 font-sans text-base leading-relaxed text-ink/80 sm:text-lg">
+          <div className="mt-[min(1.5rem,2.5vh)] max-w-xl space-y-[min(1rem,2vh)] font-sans text-[min(0.875rem,2.6vh)] leading-relaxed text-ink/80 sm:text-[min(1rem,2.4vh)]">
             {about.paragraphs.map((paragraph, i) => (
               <TextReveal
                 key={i}
@@ -105,22 +93,40 @@ function NameLine({
 }
 
 function ScrollCue() {
+  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    const target = document.getElementById("experience");
+    if (!target) return;
+    event.preventDefault();
+
+    const start = window.scrollY;
+    const end =
+      target.getBoundingClientRect().top + window.scrollY - 0;
+
+    animate(start, end, {
+      duration: 1.1,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (value) => window.scrollTo(0, value),
+    });
+  };
+
   return (
-    <motion.div
+    <motion.a
+      href="#experience"
+      onClick={handleClick}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ delay: 1.4, duration: 0.8 }}
-      className="pointer-events-none absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 sm:flex"
-      aria-hidden="true"
+      className="group absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 sm:flex"
+      aria-label="Scroll to experience"
     >
-      <span className="text-[10px] uppercase tracking-[0.3em] text-stone">
+      <span className="text-[10px] uppercase tracking-[0.3em] text-stone transition-colors duration-300 group-hover:text-ink">
         Scroll
       </span>
       <motion.span
         animate={{ y: [0, 6, 0] }}
         transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        className="h-6 w-px bg-stone"
+        className="h-6 w-px bg-stone transition-colors duration-300 group-hover:bg-ink"
       />
-    </motion.div>
+    </motion.a>
   );
 }

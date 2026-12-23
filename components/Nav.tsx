@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { about, site } from "@/lib/content";
 
 const links = [
   { href: "#about", label: "About" },
@@ -13,7 +15,7 @@ export function Nav() {
   const background = useTransform(
     scrollY,
     [0, 80],
-    ["rgba(247, 245, 241, 0)", "rgba(247, 245, 241, 0.85)"]
+    ["rgba(255, 255, 255, 0)", "rgba(255, 255, 255, 0.85)"]
   );
   const borderOpacity = useTransform(scrollY, [0, 80], [0, 1]);
 
@@ -27,13 +29,35 @@ export function Nav() {
         className="absolute inset-x-0 bottom-0 h-px bg-line"
         aria-hidden="true"
       />
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 sm:px-10">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-5 sm:px-10">
         <a
           href="#top"
-          className="font-display text-sm tracking-tight text-ink"
+          className="group flex min-w-0 items-center gap-4"
           aria-label="Alvin Zeneli — back to top"
         >
-          Alvin Zeneli
+          {about.avatar.enabled && about.avatar.src ? (
+            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-line sm:h-14 sm:w-14">
+              <Image
+                src={about.avatar.src}
+                alt={about.avatar.alt}
+                fill
+                sizes="56px"
+                className="object-cover"
+              />
+            </div>
+          ) : null}
+          <span className="min-w-0 leading-tight">
+            <span className="block truncate font-display text-xl tracking-tight text-ink sm:text-2xl">
+              {site.name}
+            </span>
+            <span className="hidden truncate font-sans text-sm text-stone md:block">
+              {about.tagline}
+              <span className="mx-1.5 text-line" aria-hidden="true">
+                |
+              </span>
+              {about.timeline}
+            </span>
+          </span>
         </a>
         <ul className="flex items-center gap-8 font-sans text-sm text-ink">
           {links.map((link) => (

@@ -12,14 +12,17 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
-  background-color: #f7f5f1;
-  color: #161513;
-  font-feature-settings: "ss01" on, "case" on;
+  background-color: #ffffff;
+  color: #111111;
+  font-feature-settings: "case" on, "liga" 0, "clig" 0, "calt" 0;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -38,8 +41,8 @@ body {
 
 /* Custom text-selection color, kept quiet and on-brand */
 ::selection {
-  background-color: #161513;
-  color: #f7f5f1;
+  background-color: #111111;
+  color: #ffffff;
 }
 
 .text-balance {

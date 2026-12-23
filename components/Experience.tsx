@@ -8,23 +8,20 @@ type Logo = { label: string; background: string; color: string };
 
 function Badge({ logo, logoSrc, name }: { logo: Logo; logoSrc?: string; name: string }) {
   return (
-    <div
-      className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl"
-      style={{ backgroundColor: logo.background }}
-    >
+    <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-paper p-3 sm:h-20 sm:w-20">
       {logoSrc ? (
         <Image
           src={logoSrc}
           alt={`${name} logo`}
           fill
-          sizes="44px"
-          className="object-cover"
+          sizes="80px"
+          className="object-contain p-3"
         />
       ) : (
         <span
           aria-hidden="true"
-          className="font-display text-xs tracking-tight"
-          style={{ color: logo.color }}
+          className="font-display text-xs tracking-tight text-ink"
+          style={{ color: logo.color === "#FFFFFF" ? logo.background : logo.color }}
         >
           {logo.label}
         </span>
@@ -35,9 +32,9 @@ function Badge({ logo, logoSrc, name }: { logo: Logo; logoSrc?: string; name: st
 
 type RoleProps = {
   period: string;
-  title: string;
   company: string;
-  location: string;
+  title: string;
+  team?: string;
   description?: string;
   logo: Logo;
   logoSrc?: string;
@@ -46,36 +43,40 @@ type RoleProps = {
 
 function Role({
   period,
-  title,
   company,
-  location,
+  title,
+  team,
   description,
   logo,
   logoSrc,
   delay,
 }: RoleProps) {
   return (
-    <Reveal delay={delay} className="border-t border-line py-6 sm:py-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
+    <Reveal delay={delay} className="border-t border-line py-8 sm:py-10">
+      <p className="font-sans text-xs uppercase tracking-[0.15em] text-stone">
+        {period}
+      </p>
+      <p className="mt-3 font-display text-2xl text-ink sm:text-3xl">
+        {company}
+        {team ? (
+          <>
+            <span className="text-stone"> — </span>
+            {team}
+          </>
+        ) : null}
+      </p>
+      {title ? (
+        <p className="mt-2 font-sans text-sm italic text-stone sm:text-base">
+          {title}
+        </p>
+      ) : null}
+      {description ? (
+        <p className="mt-4 max-w-2xl font-sans text-sm leading-relaxed text-ink/70 sm:text-base">
+          {description}
+        </p>
+      ) : null}
+      <div className="mt-6">
         <Badge logo={logo} logoSrc={logoSrc} name={company} />
-        <div className="flex-1">
-          <p className="font-sans text-xs uppercase tracking-[0.15em] text-stone">
-            {period}
-          </p>
-          <p className="mt-1 font-display text-lg text-ink sm:text-xl">
-            {title}
-          </p>
-          <p className="mt-1 font-sans text-base text-stone">
-            {company}
-            <span className="text-line"> · </span>
-            {location}
-          </p>
-          {description ? (
-            <p className="mt-3 max-w-2xl font-sans text-sm leading-relaxed text-ink/70">
-              {description}
-            </p>
-          ) : null}
-        </div>
       </div>
     </Reveal>
   );
@@ -87,7 +88,7 @@ export function Experience() {
       id="experience"
       className="scroll-mt-1 border-t border-line px-6 py-16 sm:px-10 sm:py-32"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-3xl">
         <Reveal>
           <h2 className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-stone sm:text-sm">
             Experience
@@ -102,9 +103,9 @@ export function Experience() {
           </Reveal>
           <Role
             period={experience.current.period}
-            title={experience.current.title}
             company={experience.current.company}
-            location={experience.current.location}
+            title={experience.current.title}
+            team={experience.current.team}
             description={experience.current.description}
             logo={experience.current.logo}
             logoSrc={experience.current.logoSrc}
@@ -120,9 +121,9 @@ export function Experience() {
             <Role
               key={role.company}
               period={role.period}
-              title={role.title}
               company={role.company}
-              location={role.location}
+              title={role.title}
+              team={role.team}
               description={role.description}
               logo={role.logo}
               logoSrc={role.logoSrc}
